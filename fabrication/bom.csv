@@ -1,0 +1,22 @@
+Item,Qty,References,Value,Description,Manufacturer,Mfr Part Number,Mouser Part Number,Notes
+1,1,U1,ESP32-S3-DevKitC-1-N32R16V,ESP32-S3 devkit module (socketed; not soldered),Espressif,ESP32-S3-DevKitC-1-N32R16V,356-32S3DKTC1N32R16V,Plugs into J1/J2; use native USB-C port
+2,1,U2,K4H818,25 kHz wideband AT1846S transceiver module 200 mW,Kits 4 Hams,K4H818,,NOT stocked by Mouser UK; order from kits4hams.com; out of stock to mid-Jan 2027
+3,2,"J1, J2",22-pin 2.54 mm female header,22-pin socket header for ESP32 devkit,Wurth Elektronik,61302211821,710-61302211821,Only J1 carries signals; J2 adds mechanical support and GND
+4,1,J3,SMA edge-launch jack 50 ohm,SMA end-launch PCB jack,Amphenol RF,132289,523-132289,Place at right board edge x=120 mm
+5,1,J4,5.08 mm 2-way terminal block,External 5 V input terminal block,Phoenix Contact,1715721,651-1715721,MKDS 1.5/2-5.08
+6,1,JP1,3-pin 2.54 mm header,VPA source select header,Wurth Elektronik,61300311121,710-61300311121,Fit shunt 1-2 (USB/DevKit 5V) or 2-3 (external 5V)
+7,1,JP2,2-pin 2.54 mm header,H/L / power-select header,Wurth Elektronik,61300211121,710-61300211121,Shunt fitted = HL low; leave open for K4H818 (pin 7 NC)
+8,2,-,2.54 mm jumper shunt,Jumper shunt,Amphenol FCI,63429-202LF,649-63429-202LF,For JP1 and JP2
+9,5,"R1, R2, R5, R6, R11",10k 1% 0805,Thick film resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,Pull-ups and PDM filter / RX bias
+10,3,"R3, R4, R8",1k 1% 0805,Thick film resistor,Yageo,RC0805FR-071KL,603-RC0805FR-071KL,UART series and PDM divider shunt
+11,1,R7,100k 1% 0805,Thick film resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,PDM divider series
+12,1,R9,1.5k 1% 0805,Thick film resistor,Yageo,RC0805FR-071K5L,603-RC0805FR-071K5L,RX input series
+13,1,R10,12k 1% 0805,Thick film resistor,Yageo,RC0805FR-0712KL,603-RC0805FR-0712KL,RX bias top
+14,3,"R12, R13, R14",0R 1% 0805,Zero-ohm link,Yageo,RC0805FR-070RL,603-RC0805FR-070RL,K4H818 COS/CSS/RST links; DNP if using SA868S
+15,2,"C1, C2",470pF 50V C0G 0805,MLCC capacitor,KEMET,C0805C471J5GACTU,80-C0805C471J5G,PDM low-pass filter
+16,2,"C3, C7",10uF 25V X5R 0805,MLCC capacitor,KEMET,C0805C106K3PACTU,80-C0805C106K3P,C3 TX coupling; C7 VPA decoupling
+17,1,C4,1uF 25V X5R 0805,MLCC capacitor,KEMET,C0805C105K3PACTU,80-C0805C105K3P,RX coupling
+18,1,C5,1nF 50V C0G 0805,MLCC capacitor,KEMET,C0805C102J5GACTU,80-C0805C102J5G,ADC filter
+19,1,C8,100nF 50V X7R 0805,MLCC capacitor,KEMET,C0805C104K5RACTU,80-C0805C104K5R,VPA high-frequency decoupling
+20,1,C6,1000uF 10V radial low-ESR,Aluminium electrolytic capacitor,Panasonic Industry,EEU-FR1A102,667-EEU-FR1A102,10 x 16 mm 5 mm pitch; VPA bulk
+21,3,"H1, H2, H3",M3 mounting hole,3.2 mm mounting holes (hardware not supplied),-,-,-,Optional M3 screws/standoffs
