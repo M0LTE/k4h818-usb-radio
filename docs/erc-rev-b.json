@@ -1,0 +1,14 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-30T16:02:28+0000",
+    "kicad_version": "9.0.2",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/bdcb8786-3787-437a-93ca-3f7d10149c88",
+            "violations": []
+        }
+    ],
+    "source": "k4h818-usb-radio.kicad_sch"
+}
