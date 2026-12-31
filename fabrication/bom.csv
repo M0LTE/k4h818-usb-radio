@@ -1,82 +1,92 @@
-Item,Qty,References,Value,Description,Manufacturer,Mfr Part Number,Mouser Part Number,Notes
-1,1,U1,ESP32-S3-WROOM-1-N16R8,"ESP32-S3 Wi-Fi/BLE module, 16 MB flash, 8 MB PSRAM, PCB antenna",Espressif Systems,ESP32-S3-WROOM-1-N16R8,356-ESP32S3WRM1N16R8,Bare module; native USB on GPIO19/20; antenna overhangs top edge; reflow SMD
-2,1,U2,K4H818,"25 kHz wideband analogue transceiver module, 5 kHz deviation, 200 mW",Kits 4 Hams,K4H818,,"NOT stocked by Mouser UK; order from kits4hams.com; out of stock to mid-Jan 2027; 5 V +/-0.25 V, 220 mA TX"
-3,1,U3,AP2112K-3.3,"600 mA 3.3 V CMOS LDO, SOT-23-5",Diodes Incorporated,AP2112K-3.3TRG1,621-AP2112K-3.3TRG1,ESP32 +3V3 rail; C25 local 1 uF input; disable WiFi/BT to limit dissipation
-4,1,U4,TPS61022,"8 A synchronous boost converter, 5.0 V output, VQFN-7",Texas Instruments,TPS61022RWUR,595-TPS61022RWUR,EN=MODE=VSYS (forced PWM); pass-through when VSYS > 5 V; 4.98 V set by R26/R27
-5,1,U5,TPS22917DBV,"5.5 V 2 A load switch with adjustable turn-on and QOD, SOT-23-6",Texas Instruments,TPS22917DBVR,595-TPS22917DBVR,Soft-starts 1000 uF VPA bulk; CT=10 nF to VIN (C22); QOD via R31 100R
-6,1,U6,USBLC6-2SC6,"USB 2.0 low-capacitance ESD protection array, SOT-23-6",STMicroelectronics,USBLC6-2SC6,511-USBLC6-2SC6,Protects USB D+/D- and VBUS
-7,1,D1,SMF5V0A,"200 W 5 V unidirectional TVS diode, SMF (SOD-123FL)",Littelfuse,SMF5.0A,576-SMF5.0A,On protected USB_VBUS after F1
-8,1,D2,SMF5V0A,"200 W 5 V unidirectional TVS diode, SMF (SOD-123FL)",Littelfuse,SMF5.0A,576-SMF5.0A,"On fused EXT_FUSED node after F2, before Q1"
-9,1,D3,PESD5V0S1BB,"Bidirectional 5 V low-capacitance ESD protection diode, SOD-523",Nexperia,"PESD5V0S1BB,115",771-PESD5V0S1BB115,CC1 ESD protection
-10,1,D4,PESD5V0S1BB,"Bidirectional 5 V low-capacitance ESD protection diode, SOD-523",Nexperia,"PESD5V0S1BB,115",771-PESD5V0S1BB115,CC2 ESD protection
-11,1,F1,MF-MSMF075-2,"Resettable PTC fuse, 0.75 A hold / 1.5 A trip, 13.2 V, 1812",Bourns,MF-MSMF075-2,652-MF-MSMF075-2,USB-C VBUS input; first component after J1 VBUS
-12,1,F2,MF-MSMF075-2,"Resettable PTC fuse, 0.75 A hold / 1.5 A trip, 13.2 V, 1812",Bourns,MF-MSMF075-2,652-MF-MSMF075-2,External 5 V input; first component after J3 pin 1
-13,1,Q1,AO3401A,"-30 V -4 A P-channel MOSFET, SOT-23",Alpha & Omega Semiconductor,AO3401A,863-AO3401A,"External 5 V reverse-polarity protection (source to load, drain to fused input)"
-14,1,Q2,BSS138,"50 V N-channel MOSFET, SOT-23",onsemi,BSS138,512-BSS138,PTT open-drain driver; GPIO7 high = TX
-15,1,Q3,BSS138,"50 V N-channel MOSFET, SOT-23",onsemi,BSS138,512-BSS138,PD open-drain driver; GPIO15 high = module power-down
-16,1,L1,1uH,"1 uH shielded power inductor, 8.7 A Isat, XAL40xx 4x4 mm",Coilcraft,XAL4020-102MEC,994-XAL4020-102MEC,Fits L_Coilcraft_XAL4040-XXX land pattern; pad 1 to BOOST_SW
-17,1,J1,USB-C receptacle,"USB 2.0 Type-C 16P top-mount receptacle, GCT USB4105",GCT,USB4105-GF-A,640-USB4105-GF-A,Native USB-C; CC1/CC2 5.1k pulldowns; shield tabs are plated slots
-18,1,J2,SMA 50R,50 ohm SMA edge-launch jack,Amphenol RF,132289,523-132289,Right board edge; bottom-side ground lands also need solder (hand-solder or double-sided reflow)
-19,1,J3,EXT 5V IN,"5.08 mm 2-way terminal block, 5.0 V +/-0.25 V input",Phoenix Contact,1715721,651-1715721,"MKDS 1.5/2-5.08; pin 1 = +5 V, pin 2 = GND"
-20,1,JP1,VPA SELECT,"3-pin 2.54 mm header, 5 V source select",Wurth Elektronik,61300311121,710-61300311121,Shunt 1-2 = USB-C 5 V; 2-3 = external J3 5 V
-21,1,JP2,H/L (SA868S only),"2-pin 2.54 mm header, H/L to GND",Wurth Elektronik,61300211121,710-61300211121,K4H818 pin 7 is NC; fitted shunt selects low power on SA868S only
-22,1,SW1,RESET,"6 mm THT tactile push button, 6.5 x 4.5 mm pins",Omron,B3F-1000,653-B3F-1000,ESP32 EN/RESET
-23,1,SW2,BOOT,"6 mm THT tactile push button, 6.5 x 4.5 mm pins",Omron,B3F-1000,653-B3F-1000,ESP32 GPIO0/BOOT
-24,1,C6,1000uF/10V,"1000 uF 10 V low-ESR radial electrolytic, 10 x 16 mm, 5 mm pitch",Panasonic Industry,EEU-FR1A102,667-EEU-FR1A102,VPA bulk capacitor; pad 1 positive = VPA
-25,1,C19,22uF,22 uF 25 V X5R 1206 MLCC,KYOCERA AVX,KGM31HR51E226MU,581-KGM31HR51E226MU,TPS61022 VBOOST output capacitor
-26,1,C20,22uF,22 uF 25 V X5R 1206 MLCC,KYOCERA AVX,KGM31HR51E226MU,581-KGM31HR51E226MU,TPS61022 VBOOST output capacitor
-27,1,C22,10nF,10 nF 50 V C0G 0805 MLCC,KEMET,C0805C103J5GACTU,80-C0805C103J5G,TPS22917 CT timing capacitor to VIN; ~30-40 ms soft-start
-28,1,C24,820pF,820 pF 50 V C0G 0805 MLCC,KEMET,C0805C821J5GACTU,80-C0805C821J5G,TPS61022 feed-forward capacitor across R26
-29,1,C3,10uF,10 uF 25 V X5R 0805 MLCC,KEMET,C0805C106K3PACTU,80-C0805C106K3P,TX audio AC coupling
-30,1,C7,10uF,10 uF 25 V X5R 0805 MLCC,KEMET,C0805C106K3PACTU,80-C0805C106K3P,VPA decoupling at K4H818
-31,1,C13,10uF,10 uF 25 V X5R 0805 MLCC,KEMET,C0805C106K3PACTU,80-C0805C106K3P,TPS61022 VSYS input capacitor
-32,1,C15,10uF,10 uF 25 V X5R 0805 MLCC,KEMET,C0805C106K3PACTU,80-C0805C106K3P,AP2112K +3V3 output capacitor
-33,1,C17,10uF,10 uF 25 V X5R 0805 MLCC,KEMET,C0805C106K3PACTU,80-C0805C106K3P,ESP32 +3V3 decoupling
-34,1,C4,1uF,1 uF 25 V X5R 0805 MLCC,KEMET,C0805C105K3PACTU,80-C0805C105K3P,RX audio AC coupling
-35,1,C9,1uF,1 uF 25 V X5R 0805 MLCC,KEMET,C0805C105K3PACTU,80-C0805C105K3P,Protected USB_VBUS decoupling after F1
-36,1,C11,1uF,1 uF 25 V X5R 0805 MLCC,KEMET,C0805C105K3PACTU,80-C0805C105K3P,Protected VSEL_EXT output decoupling after Q1
-37,1,C23,1uF,1 uF 25 V X5R 0805 MLCC,KEMET,C0805C105K3PACTU,80-C0805C105K3P,ESP32 EN reset delay
-38,1,C25,1uF,1 uF 25 V X5R 0805 MLCC,KEMET,C0805C105K3PACTU,80-C0805C105K3P,AP2112K local VSYS input decoupling
-39,1,C5,3.3nF,3.3 nF 50 V C0G 0805 MLCC,KEMET,C0805C332J5GACTU,80-C0805C332J5G,RX ADC anti-alias / charge capacitor (~41 kHz pole)
-40,1,C8,100nF,100 nF 50 V X7R 0805 MLCC,KEMET,C0805C104K5RACTU,80-C0805C104K5R,VPA high-frequency decoupling at K4H818
-41,1,C10,100nF,100 nF 50 V X7R 0805 MLCC,KEMET,C0805C104K5RACTU,80-C0805C104K5R,Protected USB_VBUS decoupling
-42,1,C12,100nF,100 nF 50 V X7R 0805 MLCC,KEMET,C0805C104K5RACTU,80-C0805C104K5R,Protected VSEL_EXT output decoupling
-43,1,C14,100nF,100 nF 50 V X7R 0805 MLCC,KEMET,C0805C104K5RACTU,80-C0805C104K5R,TPS61022 VSYS input decoupling
-44,1,C16,100nF,100 nF 50 V X7R 0805 MLCC,KEMET,C0805C104K5RACTU,80-C0805C104K5R,AP2112K +3V3 output decoupling
-45,1,C18,100nF,100 nF 50 V X7R 0805 MLCC,KEMET,C0805C104K5RACTU,80-C0805C104K5R,ESP32 +3V3 decoupling
-46,1,C21,100nF,100 nF 50 V X7R 0805 MLCC,KEMET,C0805C104K5RACTU,80-C0805C104K5R,TPS61022 VBOOST high-frequency decoupling
-47,1,C1,220pF,220 pF 50 V C0G 0805 MLCC,KEMET,C0805C221J5GACTU,80-C0805C221J5G,TX PDM low-pass filter (flat to 8 kHz with C2=220 pF)
-48,1,C2,220pF,220 pF 50 V C0G 0805 MLCC,KEMET,C0805C221J5GACTU,80-C0805C221J5G,TX PDM low-pass filter
-49,1,R1,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,PTT pull-up from VPA
-50,1,R3,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,UART TX series protection
-51,1,R4,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,UART RX series protection
-52,1,R5,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,TX PDM filter series
-53,1,R6,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,TX PDM filter series
-54,1,R11,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,RX ADC bias bottom
-55,1,R12,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,COS series protection
-56,1,R13,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,CSS series protection
-57,1,R16,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,ESP32 EN pull-up
-58,1,R17,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,ESP32 BOOT/GPIO0 pull-up
-59,1,R7,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,TX PDM divider series
-60,1,R15,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,UART RX pull-up (100k preserves valid logic low)
-61,1,R18,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,PTT gate pulldown
-62,1,R19,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,PD gate pulldown
-63,1,R26,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,TPS61022 feedback top
-64,1,R28,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,TPS22917 ON divider top
-65,1,R29,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,TPS22917 ON divider bottom
-66,1,R30,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,Q1 reverse-protection gate pulldown
-67,1,R2,18k,18 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0718KL,603-RC0805FR-0718KL,PTT divider bottom (~3.21 V pull-up)
-68,1,R10,12k,12 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0712KL,603-RC0805FR-0712KL,RX ADC bias top
-69,1,R8,1k,1 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-071KL,603-RC0805FR-071KL,TX PDM divider shunt
-70,1,R14,1k,1 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-071KL,603-RC0805FR-071KL,K4H818 RST series protection
-71,1,R20,1k,1 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-071KL,603-RC0805FR-071KL,PD gate series
-72,1,R21,1k,1 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-071KL,603-RC0805FR-071KL,PTT gate series
-73,1,R22,5.1k,5.1 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-075K1L,603-RC0805FR-075K1L,USB-C CC1 Rd pulldown
-74,1,R23,5.1k,5.1 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-075K1L,603-RC0805FR-075K1L,USB-C CC2 Rd pulldown
-75,1,R24,22R,22 ohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0722RL,603-RC0805FR-0722RL,USB D+ series
-76,1,R25,22R,22 ohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0722RL,603-RC0805FR-0722RL,USB D- series
-77,1,R9,1.5k,1.5 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-071K5L,603-RC0805FR-071K5L,RX audio series
-78,1,R27,13.7k,13.7 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0713K7L,603-RC0805FR-0713K7L,TPS61022 feedback bottom
-79,1,R31,100R,100 ohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100RL,603-RC0805FR-07100RL,TPS22917 QOD resistor to VPA
-80,2,-,2.54 mm jumper shunt,Jumper shunt for JP1/JP2,Amphenol FCI,63429-202LF,649-63429-202LF,"One for JP1, one spare/JP2 if SA868S"
-81,4,"H1, H2, H3, H4",M3 mounting hole,3.2 mm NPTH mounting holes with 6.6 mm screw-head copper keepout,-,-,-,"Hardware not supplied; board-only, not in CPL/BOM placement"
+Item,Qty,References,Value,Description,Manufacturer,Mfr Part Number,Mouser Part Number,DNP,Notes
+1,1,U1,ESP32-S3-WROOM-1-N16R8,"ESP32-S3 Wi-Fi/BLE module, 16 MB flash, 8 MB PSRAM, PCB antenna",Espressif Systems,ESP32-S3-WROOM-1-N16R8,356-ESP32S3WRM1N16R8,No,Bare module; native USB on GPIO19/20; fully inboard with 28 x 8 mm copper-free antenna keepout; reflow SMD
+2,1,U2,K4H818,"25 kHz wideband analogue transceiver module, 5 kHz deviation, 200 mW",Kits 4 Hams,K4H818,,No,"NOT stocked by Mouser UK; order from kits4hams.com; out of stock to mid-Jan 2027; 5 V +/-0.25 V, 220 mA TX"
+3,1,U3,AP2112K-3.3,"600 mA 3.3 V CMOS LDO, SOT-23-5",Diodes Incorporated,AP2112K-3.3TRG1,621-AP2112K-3.3TRG1,No,ESP32 +3V3 rail; C25 local 1 uF input; disable WiFi/BT to limit dissipation
+4,1,U4,TPS61022,"8 A synchronous boost converter, 5.0 V output, VQFN-7",Texas Instruments,TPS61022RWUR,595-TPS61022RWUR,No,EN=MODE=VSYS (forced PWM); pass-through when VSYS > 5 V; 4.98 V set by R26/R27
+5,1,U5,TPS22917DBV,"5.5 V 2 A load switch with adjustable turn-on and QOD, SOT-23-6",Texas Instruments,TPS22917DBVR,595-TPS22917DBVR,No,Soft-starts 1000 uF VPA bulk; CT=10 nF to VIN (C22); QOD via R31 100R
+6,1,U6,USBLC6-2SC6,"USB 2.0 low-capacitance ESD protection array, SOT-23-6",STMicroelectronics,USBLC6-2SC6,511-USBLC6-2SC6,No,Protects USB D+/D- and VBUS
+7,1,D1,SMF5V0A,"200 W 5 V unidirectional TVS diode, SMF (SOD-123FL)",Littelfuse,SMF5.0A,576-SMF5.0A,No,On protected USB_VBUS after F1
+8,1,D2,SMF5V0A,"200 W 5 V unidirectional TVS diode, SMF (SOD-123FL)",Littelfuse,SMF5.0A,576-SMF5.0A,No,"On fused EXT_FUSED node after F2, before Q1"
+9,1,D3,PESD5V0S1BB,"Bidirectional 5 V low-capacitance ESD protection diode, SOD-523",Nexperia,"PESD5V0S1BB,115",771-PESD5V0S1BB115,No,CC1 ESD protection
+10,1,D4,PESD5V0S1BB,"Bidirectional 5 V low-capacitance ESD protection diode, SOD-523",Nexperia,"PESD5V0S1BB,115",771-PESD5V0S1BB115,No,CC2 ESD protection
+11,1,F1,MF-MSMF075-2,"Resettable PTC fuse, 0.75 A hold / 1.5 A trip, 13.2 V, 1812",Bourns,MF-MSMF075-2,652-MF-MSMF075-2,No,USB-C VBUS input; first component after J1 VBUS
+12,1,F2,MF-MSMF075-2,"Resettable PTC fuse, 0.75 A hold / 1.5 A trip, 13.2 V, 1812",Bourns,MF-MSMF075-2,652-MF-MSMF075-2,No,External 5 V input; first component after J3 pin 1
+13,1,Q1,AO3401A,"-30 V -4 A P-channel MOSFET, SOT-23",Alpha & Omega Semiconductor,AO3401A,863-AO3401A,No,"External 5 V reverse-polarity protection (source to load, drain to fused input)"
+14,1,Q2,BSS138,"50 V N-channel MOSFET, SOT-23",onsemi,BSS138,512-BSS138,No,PTT open-drain driver; GPIO7 high = TX
+15,1,Q3,BSS138,"50 V N-channel MOSFET, SOT-23",onsemi,BSS138,512-BSS138,No,PD open-drain driver; GPIO15 high = module power-down
+16,1,L1,1uH,"1 uH shielded power inductor, 8.7 A Isat, XAL40xx 4x4 mm",Coilcraft,XAL4020-102MEC,994-XAL4020-102MEC,No,Fits L_Coilcraft_XAL4040-XXX land pattern; pad 1 to BOOST_SW
+17,1,J1,USB-C receptacle,"USB 2.0 Type-C 16P top-mount receptacle, GCT USB4105",GCT,USB4105-GF-A,640-USB4105-GF-A,No,Native USB-C; CC1/CC2 5.1k pulldowns; shield tabs are plated slots
+18,1,J2,SMA 50R,50 ohm SMA edge-launch jack,Amphenol RF,132289,523-132289,No,Right board edge; bottom-side ground lands also need solder (hand-solder or double-sided reflow)
+19,1,J3,EXT 5V IN,"5.08 mm 2-way terminal block, 5.0 V +/-0.25 V input",Phoenix Contact,1715721,651-1715721,No,"MKDS 1.5/2-5.08; pin 1 = +5 V, pin 2 = GND"
+20,1,JP1,VPA SELECT,"3-pin 2.54 mm header, 5 V source select",Wurth Elektronik,61300311121,710-61300311121,No,Shunt 1-2 = USB-C 5 V; 2-3 = external J3 5 V
+21,1,JP2,H/L (SA868S only),"2-pin 2.54 mm header, H/L to GND",Wurth Elektronik,61300211121,710-61300211121,No,K4H818 pin 7 is NC; fitted shunt selects low power on SA868S only
+22,1,SW1,RESET,"6 mm THT tactile push button, 6.5 x 4.5 mm pins",Omron,B3F-1000,653-B3F-1000,No,ESP32 EN/RESET
+23,1,SW2,BOOT,"6 mm THT tactile push button, 6.5 x 4.5 mm pins",Omron,B3F-1000,653-B3F-1000,No,ESP32 GPIO0/BOOT
+24,1,C6,1000uF/10V,"1000 uF 10 V low-ESR radial electrolytic, 10 x 16 mm, 5 mm pitch",Panasonic Industry,EEU-FR1A102,667-EEU-FR1A102,No,VPA bulk capacitor; pad 1 positive = VPA
+25,1,C19,22uF,22 uF 25 V X5R 1206 MLCC,KYOCERA AVX,KGM31HR51E226MU,581-KGM31HR51E226MU,No,TPS61022 VBOOST output capacitor
+26,1,C20,22uF,22 uF 25 V X5R 1206 MLCC,KYOCERA AVX,KGM31HR51E226MU,581-KGM31HR51E226MU,No,TPS61022 VBOOST output capacitor
+27,1,C22,10nF,10 nF 50 V C0G 0805 MLCC,KEMET,C0805C103J5GACTU,80-C0805C103J5G,No,TPS22917 CT timing capacitor to VIN; ~30-40 ms soft-start
+28,1,C24,820pF,820 pF 50 V C0G 0805 MLCC,KEMET,C0805C821J5GACTU,80-C0805C821J5G,No,TPS61022 feed-forward capacitor across R26
+29,1,C3,10uF,10 uF 25 V X5R 0805 MLCC,KEMET,C0805C106K3PACTU,80-C0805C106K3P,No,TX audio AC coupling
+30,1,C7,10uF,10 uF 25 V X5R 0805 MLCC,KEMET,C0805C106K3PACTU,80-C0805C106K3P,No,VPA decoupling at K4H818
+31,1,C13,10uF,10 uF 25 V X5R 0805 MLCC,KEMET,C0805C106K3PACTU,80-C0805C106K3P,No,TPS61022 VSYS input capacitor
+32,1,C15,10uF,10 uF 25 V X5R 0805 MLCC,KEMET,C0805C106K3PACTU,80-C0805C106K3P,No,AP2112K +3V3 output capacitor
+33,1,C17,10uF,10 uF 25 V X5R 0805 MLCC,KEMET,C0805C106K3PACTU,80-C0805C106K3P,No,ESP32 +3V3 decoupling
+34,1,C4,1uF,1 uF 25 V X5R 0805 MLCC,KEMET,C0805C105K3PACTU,80-C0805C105K3P,No,RX audio AC coupling
+35,1,C9,1uF,1 uF 25 V X5R 0805 MLCC,KEMET,C0805C105K3PACTU,80-C0805C105K3P,No,Protected USB_VBUS decoupling after F1
+36,1,C11,1uF,1 uF 25 V X5R 0805 MLCC,KEMET,C0805C105K3PACTU,80-C0805C105K3P,No,Protected VSEL_EXT output decoupling after Q1
+37,1,C23,1uF,1 uF 25 V X5R 0805 MLCC,KEMET,C0805C105K3PACTU,80-C0805C105K3P,No,ESP32 EN reset delay
+38,1,C25,1uF,1 uF 25 V X5R 0805 MLCC,KEMET,C0805C105K3PACTU,80-C0805C105K3P,No,AP2112K local VSYS input decoupling
+39,1,C5,3.3nF,3.3 nF 50 V C0G 0805 MLCC,KEMET,C0805C332J5GACTU,80-C0805C332J5G,No,RX ADC anti-alias / charge capacitor (~41 kHz pole)
+40,1,C8,100nF,100 nF 50 V X7R 0805 MLCC,KEMET,C0805C104K5RACTU,80-C0805C104K5R,No,VPA high-frequency decoupling at K4H818
+41,1,C10,100nF,100 nF 50 V X7R 0805 MLCC,KEMET,C0805C104K5RACTU,80-C0805C104K5R,No,Protected USB_VBUS decoupling
+42,1,C12,100nF,100 nF 50 V X7R 0805 MLCC,KEMET,C0805C104K5RACTU,80-C0805C104K5R,No,Protected VSEL_EXT output decoupling
+43,1,C14,100nF,100 nF 50 V X7R 0805 MLCC,KEMET,C0805C104K5RACTU,80-C0805C104K5R,No,TPS61022 VSYS input decoupling
+44,1,C16,100nF,100 nF 50 V X7R 0805 MLCC,KEMET,C0805C104K5RACTU,80-C0805C104K5R,No,AP2112K +3V3 output decoupling
+45,1,C18,100nF,100 nF 50 V X7R 0805 MLCC,KEMET,C0805C104K5RACTU,80-C0805C104K5R,No,ESP32 +3V3 decoupling
+46,1,C21,100nF,100 nF 50 V X7R 0805 MLCC,KEMET,C0805C104K5RACTU,80-C0805C104K5R,No,TPS61022 VBOOST high-frequency decoupling
+47,1,C1,220pF,220 pF 50 V C0G 0805 MLCC,KEMET,C0805C221J5GACTU,80-C0805C221J5G,No,TX PDM low-pass filter (flat to 8 kHz with C2=220 pF)
+48,1,C2,220pF,220 pF 50 V C0G 0805 MLCC,KEMET,C0805C221J5GACTU,80-C0805C221J5G,No,TX PDM low-pass filter
+49,1,R1,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,No,PTT pull-up from VPA
+50,1,R3,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,No,UART TX series protection
+51,1,R4,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,No,UART RX series protection
+52,1,R5,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,No,TX PDM filter series
+53,1,R6,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,No,TX PDM filter series
+54,1,R11,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,No,RX ADC bias bottom
+55,1,R12,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,No,COS series protection
+56,1,R13,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,No,CSS series protection
+57,1,R16,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,No,ESP32 EN pull-up
+58,1,R17,10k,10 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0710KL,603-RC0805FR-0710KL,No,ESP32 BOOT/GPIO0 pull-up
+59,1,R7,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,No,TX PDM divider series
+60,1,R15,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,No,UART RX pull-up (100k preserves valid logic low)
+61,1,R18,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,No,PTT gate pulldown
+62,1,R19,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,No,PD gate pulldown
+63,1,R26,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,No,TPS61022 feedback top
+64,1,R28,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,No,TPS22917 ON divider top
+65,1,R29,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,No,TPS22917 ON divider bottom
+66,1,R30,100k,100 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100KL,603-RC0805FR-07100KL,No,Q1 reverse-protection gate pulldown
+67,1,R2,18k,18 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0718KL,603-RC0805FR-0718KL,No,PTT divider bottom (~3.21 V pull-up)
+68,1,R10,12k,12 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0712KL,603-RC0805FR-0712KL,No,RX ADC bias top
+69,1,R8,1k,1 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-071KL,603-RC0805FR-071KL,No,TX PDM divider shunt
+70,1,R14,1k,1 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-071KL,603-RC0805FR-071KL,No,K4H818 RST series protection
+71,1,R20,1k,1 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-071KL,603-RC0805FR-071KL,No,PD gate series
+72,1,R21,1k,1 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-071KL,603-RC0805FR-071KL,No,PTT gate series
+73,1,R22,5.1k,5.1 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-075K1L,603-RC0805FR-075K1L,No,USB-C CC1 Rd pulldown
+74,1,R23,5.1k,5.1 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-075K1L,603-RC0805FR-075K1L,No,USB-C CC2 Rd pulldown
+75,1,R24,22R,22 ohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0722RL,603-RC0805FR-0722RL,No,USB D+ series
+76,1,R25,22R,22 ohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0722RL,603-RC0805FR-0722RL,No,USB D- series
+77,1,R9,1.5k,1.5 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-071K5L,603-RC0805FR-071K5L,No,RX audio series
+78,1,R27,13.7k,13.7 kohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-0713K7L,603-RC0805FR-0713K7L,No,TPS61022 feedback bottom
+79,1,R31,100R,100 ohm 1% 0.125 W 0805 resistor,Yageo,RC0805FR-07100RL,603-RC0805FR-07100RL,No,TPS22917 QOD resistor to VPA
+80,2,"C26, C29",27pF,27 pF 50 V C0G 0603 MLCC 1%,KEMET,C0603C270F5GACTU,80-C0603C270F5G,No,2 m LPF shunt C1/C7; 1% C0G; 3 parallel 0.70/0.35 mm ground vias each
+81,2,"C27, C28",56pF,56 pF 50 V C0G 0603 MLCC 1%,KEMET,C0603C560F5GACTU,80-C0603C560F5G,No,2 m LPF shunt C3/C5; 1% C0G; 3 parallel 0.70/0.35 mm ground vias each
+82,2,"C30, C33",9.1pF,9.1 pF 50 V C0G 0603 MLCC +/-0.1 pF,KEMET,C0603C919B5GACTU,80-C0603C919B5G,No,70 cm LPF shunt C1/C7; +/-0.1 pF C0G; 3 parallel 0.70/0.35 mm ground vias each
+83,2,"C31, C32",22pF,22 pF 50 V C0G 0603 MLCC 1%,KEMET,C0603C220F5GACTU,80-C0603C220F5G,No,70 cm LPF shunt C3/C5; 1% C0G; 3 parallel 0.70/0.35 mm ground vias each
+84,2,"L2, L4",56nH,56 nH 2% Coilcraft 0603HP high-Q ceramic chip inductor,Coilcraft,0603HP-56NXGRW,994-0603HP-56NXGRW,No,"2 m LPF series inductors; Q typ 50 @250 MHz, SRF 2.2 GHz"
+85,1,L3,56nH,56 nH 2% Coilcraft 0603HP high-Q ceramic chip inductor,Coilcraft,0603HP-56NXGRW,994-0603HP-56NXGRW,No,"2 m LPF centre inductor; Q typ 50 @250 MHz, SRF 2.2 GHz"
+86,2,"L5, L7",15nH,15 nH 2% Coilcraft 0603HP high-Q ceramic chip inductor,Coilcraft,0603HP-15NXGRW,994-0603HP-15NXGRW,No,"70 cm LPF series inductors; Q typ 48 @250 MHz, SRF 3.6 GHz"
+87,1,L6,12nH,12 nH 2% Coilcraft 0603HP high-Q ceramic chip inductor,Coilcraft,0603HP-12NXGRW,994-0603HP-12NXGRW,No,"70 cm LPF centre inductor; Q typ 37 @250 MHz, SRF 4.1 GHz"
+88,2,"R32, R33",0R,0 ohm 5% 0603 jumper resistor,Yageo,RC0603JR-070RL,603-RC0603JR-070RL,No,2 m branch selection links; FITTED by default
+89,4,"R34, R35, R36, R37",0R,0 ohm 5% 0603 jumper resistor,Yageo,RC0603JR-070RL,603-RC0603JR-070RL,Yes,DNP by default: R34/R35 select 70 cm branch; R36+R37 bypass for external LPF
+90,2,-,2.54 mm jumper shunt,Jumper shunt hardware for JP1/JP2,Amphenol FCI,63429-202LF,649-63429-202LF,-,"2x hardware jumper shunts (one for JP1, one spare/JP2 if SA868S); not PCB footprints"
+91,4,"H1, H2, H3, H4",M3 mounting hole,3.2 mm NPTH mounting holes with 6.6 mm screw-head copper keepout,-,-,-,No,"Hardware not supplied; board-only, not in CPL/BOM placement"

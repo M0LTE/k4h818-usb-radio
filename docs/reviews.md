@@ -66,3 +66,101 @@ Minor notes from the clean re-review and dispositions:
 ### Final status
 
 Both adversarial reviewers returned **CLEAN** on Rev B. Electrical/RF and DFM/mechanical reports are recorded above; KiCad 9.0.2 DRC/ERC evidence is in [`drc-rev-b.json`](drc-rev-b.json) and [`erc-rev-b.json`](erc-rev-b.json).
+
+---
+
+# Rev C and Rev D adversarial reviews
+
+Rev C (inboard ESP32 + onboard dual-band LPFs) and Rev D (stackable same-size passive LPF board with bypass-configured exciter) were each submitted to independent electrical/RF and DFM/mechanical reviewers. First rounds returned **NOT CLEAN**; every finding was fixed and both revisions were re-submitted. This section records the findings, resolutions and final verdicts.
+
+## Rev C first-round findings and resolutions
+
+### Electrical/RF — first round: NOT CLEAN (DRC/ERC were 0)
+
+| # | Severity | Finding | Resolution in Rev C |
+|---|---|---|---|
+| C-E1 | Major | 0R selectors sat at ends of 32 mm vertical buses, leaving 10–17 mm open stubs on `/ANT` and `/ANT_OUT`; 70 cm/bypass return loss failed claims. | Re-laid out as **star junctions** at the common input/output nodes; 0R links sit at the junction (remaining open stub ≈4 mm bus + 0.675 mm pad ≈4.7 mm), 32 mm buses and long bypass stubs removed. Bypass uses two links R36+R37 on the 18.55 mm centre trace. Re-simulated with layout lines. |
+| C-E2 | Major | Filter S-parameters were lossless-ideal LC only; real Q/tolerances/layout missed claimed passband loss, return loss and rejection. | Retuned both branches for finite Q and layout: 2 m 27 pF/56 pF/56 nH, 70 cm 9.1 pF/22 pF/15 nH/12 nH; switched to Coilcraft **0603HP 2%** high-Q inductors (Q typ @250 MHz 37–50) and KEMET **C0G 1%** caps (±0.1 pF for 9.1 pF); **3 parallel 0.70/0.35 mm vias** on each shunt-cap ground pad (~0.55 nH). Analytical ABCD prediction incl. layout, Q typ @250 MHz, ground L and ±2% L/1% C MC: 2 m S21 > −0.95 dB at Qtyp@250 MHz (~−1.1 to −1.2 dB expected at 144 MHz Q roll-off), S11 < −21 dB conservative, rejection > 53 dB; 70 cm S21 > −0.95 dB, S11 < −20 dB, rejection > 54 dB. Claims labelled analytical, not measured; see `rf-filter-analysis-rev-c.md`. |
+| C-E3 | Minor | GCPW was not maintained at J2 SMA launch; top pour absent, top ground pads had thermal/none connection and long ground tracks. | J2 GND pads set to **solid zone connection** on top and bottom; added stitching vias + short 0.8 mm GND bars at both launch ground pads; DRC 0. Documented controlled-impedance requirement and nominal ≈52 Ω caveat. |
+| C-E4 | Minor | Schematic notes still said Rev B/3.0 mm microstrip/no onboard LPF; `docs/reviews.md` stale. | Schematic notes rewritten for Rev C (inboard antenna, 1.3 mm GCPW, dual LPFs, new values, star selection, analytical results); title block Rev C/date 2026-12-31; this review record updated. |
+
+### DFM/mechanical — first round: NOT CLEAN (geometry clean; documentation/metadata findings)
+
+| # | Severity | Finding | Resolution in Rev C |
+|---|---|---|---|
+| C-D1 | Major | Schematic title block still Rev B/old date; PCB lacked title metadata; Gerber/job metadata inconsistent or post-patched; stackup/finish not project-defined. | Schematic and PCB title blocks set to Rev C, 2026-12-31, M0LTE; project rules set (0.20 clearance, 0.25 min track, 0.60 via etc); FR4 1.6 mm stackup with 0.035/1.51/0.035 copper, εr 4.5 and **ENIG** defined in `.kicad_pcb`; exports regenerated; KiCad itself emits Revision C/ENIG job file (computed 150.05 × 90.05 mm from 0.05 mm outline stroke; nominal 150 × 90 mm). No job post-patch. |
+| C-D2 | Major | BOM U1 note still claimed antenna overhangs board edge. | U1 note updated: fully inboard with 28 × 8 mm copper-free antenna keepout. |
+| C-D3 | Minor | BOM `JP_SHUNT` row had no hardware refs; H1–H4 row Value was references; no DNP column. | JP_SHUNT row uses `-` refs with explicit hardware note; H1–H4 Value set `M3 mounting hole`; **DNP column** added (R34/R35/R36/R37 = Yes); BOM regenerated with Item/Qty consistent. |
+| C-D4 | Minor | Docs omitted 0.70/0.35 mm via class and J1 shield-tab soldering note; review record stale. | README/fab README document both via classes and the full 0.70/0.35 mm usage (including 3 vias per LPF shunt cap); J1 shield-tab pin-in-paste/hand-solder note added; reviews.md Rev C/D record added. |
+| C-D5 | Minor | Project min_clearance/min_track_width were 0.0. | Project/board rules set to 0.20 mm min clearance, 0.25 mm min track, 0.60 mm min via, 0.15 mm annular, 0.19 mm hole clearance, 0.50 mm edge clearance; DRC rerun clean. |
+
+## Rev D first-round findings and resolutions
+
+### Electrical/RF — first round: NOT CLEAN (DRC/ERC were 0)
+
+| # | Severity | Finding | Resolution in Rev D |
+|---|---|---|---|
+| D-E1 | Blocker | RF-board selection trunks/bypass stubs invalidated filter S-parameters. | RF board re-laid out with the same star-junction 0R selection and short bypass trace as Rev C; R37 added so bypass = R36+R37; filters retuned with 0603HP 2% / C0G 1% and 3 parallel ground vias per shunt cap; analytical prediction documented. |
+| D-E2 | Blocker | Delivered "Rev D exciter" was not embodied in root fabrication outputs (root still Rev C 2 m default). | Added explicit `rev-d/exciter/` package: self-contained project copy with R36+R37 fitted, R32–R35 DNP; its own Board/DNP BOM, CPL (includes R36/R37, excludes R32–R35), Gerbers/drill/zips with distinct `k4h818-revd-exciter-*` filenames, KiCad job metadata Rev D/ENIG, DRC/ERC 0; README warns not to use default Rev C BOM/CPL. |
+| D-E3 | Major | Same-outline stack orientation left J1 143.9 mm from exciter J2 (or 11 mm offset if rotated); no defined jumper. | RF-board connector roles swapped without changing the symmetric RF path: **right-edge J1 RF IN** at `(146.96,50.5)` sits directly above exciter J2 in the **same top-up orientation**; left-edge J2 is filtered RF OUT. Documented right-angle SMA-SMA RG316 jumper 150 mm, min bend radius 10 mm, looped to the right; 20 mm spacers. |
+| D-E4 | Major | RF-board internal filter tracks were 1.0 mm (≈59–61 Ω) vs 1.3 mm feed; controlled-impedance stackup absent. | All RF nets including internal filter sections and bypass now 1.3 mm GCPW with 0.25 mm gaps; project stackup (FR4 1.6 mm, 0.035/1.51/0.035, εr 4.5) and ENIG defined; fab notes require 50 Ω ±10% controlled impedance or VNA verify; nominal ≈52 Ω documented. |
+| D-E5 | Minor | Passband/rejection claims were lossless-ideal only; shunt-cap ground inductance significant. | Replaced with finite-Q/tolerance/layout analytical predictions (same table/method as Rev C); 3 parallel ground vias per shunt cap modelled at 0.55 nH; labelled analytical, VNA plan added. |
+| D-E6 | Minor | Sparse ground stitching along 117 mm feed for 70 cm. | Dense GCPW fence added along long feed at 8 mm pitch both sides, plus filter-bank and launch stitching vias. |
+| D-E7 | Minor | Docs/package inconsistencies: reviews.md stale; J1/J2 values differed BOM vs CPL; bottom-SMA-ground note missing; DNP paste apertures. | Rev C/D review record added; RF-board connector values aligned to `SMA 50R` with silk labels RF IN/RF OUT; fab README documents bottom SMA ground hand-solder; DNP link pads remain pasted intentionally for optional population (CPL excludes them), documented in fab README. |
+
+### DFM/mechanical — first round: NOT CLEAN
+
+| # | Severity | Finding | Resolution in Rev D |
+|---|---|---|---|
+| D-D1 | Blocker | Coax geometry did not support "short SMA-SMA jumper". | Connector roles swapped: right-edge J1 RF IN aligned above exciter J2; left-edge J2 RF OUT; same top-up orientation; jumper length/type/bend radius and stack diagram documented. |
+| D-D2 | Major | 10–12 mm spacers collided with 16 mm C6 on exciter. | Specified four M3 **20 mm** spacers (minimum 18 mm, ≈4 mm clearance over C6); overall stack height ≈23.2 mm documented. |
+| D-D3 | Major | Rev D exciter bypass configuration not in root fab outputs. | Dedicated `rev-d/exciter/` package with variant BOM/CPL/Gerbers/drill/README and DRC/ERC 0; distinct filenames; stack docs reference it exclusively. |
+| D-D4 | Minor | GCPW impedance optimistic; 1.0 mm filter tracks; sparse stitching. | 1.3 mm everywhere; nominal ≈52 Ω with 50 Ω ±10% fab requirement; dense 8 mm fence and launch/filter stitching; controlled-impedance note in RF-board fab README. |
+| D-D5 | Minor | RF-board SMA ground pads inherited thermal relief. | All SMA GND pads set to solid zone connection (`ZONE_CONNECTION_FULL`) on top/bottom; added launch stitching vias/ground bars. |
+| D-D6 | Minor | BOM/CPL/fab housekeeping: generic filenames, no DNP/Board columns, connector values mismatch, missing RF-board fab README, stale reviews.md. | Renamed RF-board BOM/CPL to `rf-board-bom.csv` / `rf-board-positions-front.csv` with **Board** and **DNP** columns; connector values aligned to `SMA 50R`; added `rf-board/fabrication/README.md`; review record updated. |
+
+## Rev C / Rev D re-review verdicts
+
+Re-review of the corrected Rev C, Rev D RF board and Rev D exciter packages was performed by the same electrical/RF and DFM/mechanical reviewers.
+
+### Rev C electrical/RF re-review — **CLEAN**
+
+The reviewer re-ran KiCad DRC `--schematic-parity` (0 violations / 0 unconnected / 0 parity) and ERC (0), independently re-simulated the star-junction LPFs with actual PCB geometry and 0.55 nH cap ground return, checked component ratings and verified BOM/CPL/Gerber consistency and the J2 launch. Verdict: **CLEAN — no blocker or major findings remain.**
+
+Minor notes and dispositions:
+1. **Datasheet Q is typical, not minimum.** Coilcraft 0603HP lists Q typ at 250 MHz (56 nH 50, 15 nH 48, 12 nH 37), not a guaranteed Q-min; 56 nH Q is lower at 144 MHz (~35–40), so the 2 m loss is modestly optimistic. Docs/README/BOM/schematic relabelled to **Q typ @250 MHz**; the analysis now states expected 2 m loss ~−1.1 dB typical (about −1.05 to −1.2 dB depending on Q(f)) and VNA verification.
+2. **2 m MC S11 is statistical.** Claim softened from < −23 dB to a conservative **< −21 dB** over 500-sample ±2% MC (nominal ≈ −35 dB); schematic/README/analysis aligned.
+3. **Bypass S11 and GCPW wording.** Bypass S11 quoted as **~−25 dB class at 70 cm** (< −34 dB at 144–148 MHz / < −26 dB at 420–450 MHz) excluding 0R/connector parasitics; GCPW nominal corrected to **≈52 Ω (51.9–52.3 Ω)** on the defined stackup, within the 50 Ω ±10% requirement.
+
+### Rev C DFM/mechanical re-review — **CLEAN**
+
+The reviewer re-ran DRC with `--severity-all --all-track-errors --schematic-parity` (0/0/0) and ERC (0), compared Gerbers/drill/zips to fresh exports and verified zones, title/stackup/job metadata, BOM/CPL/DNP, 3-via shunt-cap geometry, J2 launch, antenna keepout, mounting-hole keepouts and docs. Verdict: **CLEAN — no blocker, major or minor defects remain.**
+
+Non-blocking notes and dispositions:
+1. **DNP paste apertures.** R34–R37 remain in F.Paste intentionally for optional hand-population; explicit note added to `fabrication/README.md`.
+2. **R37 reference text** grazes an adjacent pad bbox by ~0.005 mm but KiCad silk DRC is 0 and visually clear; no action.
+3. **Review record** updated with final verdicts.
+
+### Rev D electrical/RF re-review — **CLEAN**
+
+The reviewer re-ran DRC/ERC on the RF board, exciter variant and root (all 0), verified star-junction topology/continuity, connector role swap (symmetric filters), exciter DNP/BOM/CPL, 1.3 mm RF geometry, 3-via cap returns, 74 RF-board vias, mechanical stack orientation and reproduced the analytical LPF results. Verdict: **CLEAN — no blocker or major findings remain.**
+
+Minor notes and dispositions:
+1. **Q typ vs Q-min** — relabelled across BOM/docs; 2 m expected loss restated ~−1.1 dB typical.
+2. **Stub length wording / 70 cm S11 margin** — analysis now models the exact **4.675 mm** open stub (4 mm junction bus + 0.675 mm link-pad stub; ~2.7 mm in bypass) and quotes 70 cm MC S11 conservatively as **~−19.2 dB worst case** (~−19 to −20 dB class, nominal ≈ −26 dB), not a hard <-20 dB guarantee. The "1.35 mm" wording was corrected.
+3. **Stopband sensitivity to cap ground inductance** — sensitivity note added to `docs/rf-filter-analysis-rev-c.md` and READMEs: ≈55.5 dB at 0.55 nH, ≈52 dB at 0.4 nH, only ≈44 dB with zero added via inductance; three-via bars retained and VNA rejection check required.
+4. **Cosmetic/pending docs** — stack-up drawing redrawn with non-overlapping labels, stack height clarified as **23.2 mm between outer PCB faces** (20 mm board-to-board gap), and final verdicts appended here.
+
+### Rev D DFM/mechanical re-review — **CLEAN**
+
+The reviewer re-ran DRC/ERC on the RF board and exciter variant (all 0), verified 26 footprints (22 RF components + 4 holes) / 103 exciter footprints, BOM/CPL/PCB/DNP consistency, 0 vias-in-pads, 74 RF-board vias all 0.70/0.35 mm, launch/filter geometry, mechanical stack, distinct filenames, KiCad-generated job metadata and zip hashes. Verdict: **CLEAN — no blocker or major findings remain.**
+
+Minor housekeeping notes and dispositions:
+1. **RF-board `.kicad_pro` rules were zero** — set to min clearance 0.20 mm, min track 0.25 mm, via 0.60/0.15 mm, hole 0.19 mm, hole-to-hole 0.25 mm, edge 0.50 mm; DRC still 0.
+2. **Exciter copy metadata** — `.kicad_pro` meta filename updated to `k4h818-revd-exciter.kicad_pro`; stray root-named `.kicad_prl` removed. Variant plots are byte-identical to root because the bare PCB geometry is the same; the variant is defined by DNP flags/BOM/CPL and documented as such.
+3. **RF-board footprint library** — `Radio.pretty` copied into `rev-d/rf-board/footprints/` and `fp-lib-table` updated for self-contained distribution.
+4. **Reviews record** updated with final verdicts.
+
+### Final status
+
+All four re-reviews returned **CLEAN**: Rev C electrical/RF, Rev C DFM/mechanical, Rev D electrical/RF, Rev D DFM/mechanical. KiCad 9.0.2 evidence: Rev C [`drc-rev-c.json`](drc-rev-c.json) / [`erc-rev-c.json`](erc-rev-c.json), Rev D RF board [`drc-rev-d-rf.json`](../rev-d/rf-board/docs/drc-rev-d-rf.json) / [`erc-rev-d-rf.json`](../rev-d/rf-board/docs/erc-rev-d-rf.json), Rev D exciter variant [`drc-rev-d-exciter.json`](../rev-d/exciter/docs/drc-rev-d-exciter.json) / [`erc-rev-d-exciter.json`](../rev-d/exciter/docs/erc-rev-d-exciter.json). These are design/DFM reviews only; hardware is not yet fabricated or bench-tested.
